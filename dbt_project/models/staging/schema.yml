@@ -1,0 +1,84 @@
+# models/staging/schema.yml
+# Define las fuentes RAW y las pruebas automáticas de calidad para STAGING
+
+version: 2
+
+# ── Fuentes (tablas RAW que dbt debe conocer) ──────────────────────────────
+sources:
+  - name: raw
+    schema: raw
+    description: "Datos crudos ingestados directamente desde los CSV de Olist"
+    tables:
+      - name: orders
+        description: "Órdenes de compra tal como llegaron de la fuente"
+      - name: order_items
+        description: "Items individuales por orden"
+      - name: customers
+        description: "Información de clientes"
+      - name: products
+        description: "Catálogo de productos"
+
+# ── Modelos STAGING con pruebas automáticas ────────────────────────────────
+models:
+  - name: stg_orders
+    description: "Órdenes limpias con fechas convertidas a TIMESTAMP"
+    columns:
+      - name: order_id
+        description: "Identificador único de la orden"
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: "ID del cliente que realizó la orden"
+        tests:
+          - not_null
+      - name: fecha_compra
+        description: "Fecha y hora de la compra"
+        tests:
+          - not_null
+
+  - name: stg_order_items
+    description: "Items de órdenes con precios convertidos a NUMERIC"
+    columns:
+      - name: order_id
+        description: "ID de la orden a la que pertenece el item"
+        tests:
+          - not_null
+      - name: product_id
+        description: "ID del producto"
+        tests:
+          - not_null
+      - name: precio
+        description: "Precio del item en BRL"
+        tests:
+          - not_null
+
+  - name: stg_customers
+    description: "Clientes deduplicados con ciudad y estado normalizados"
+    columns:
+      - name: customer_unique_id
+        description: "ID único del cliente (sin duplicados por múltiples órdenes)"
+        tests:
+          - not_null
+          - unique
+      - name: ciudad
+        description: "Ciudad del cliente en mayúsculas"
+        tests:
+          - not_null
+      - name: estado
+        description: "Estado/provincia del cliente en mayúsculas"
+        tests:
+          - not_null
+
+  - name: stg_products
+    description: "Productos con categoría estandarizada y tipos corregidos"
+    columns:
+      - name: product_id
+        description: "Identificador único del producto"
+        tests:
+          - not_null
+          - unique
+      - name: categoria
+        description: "Categoría del producto (sin_categoria si estaba vacía)"
+        tests:
+          - not_null

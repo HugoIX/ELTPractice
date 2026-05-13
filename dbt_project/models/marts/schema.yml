@@ -1,0 +1,74 @@
+# models/marts/schema.yml
+# Documentación y pruebas automáticas para las tablas MARTS
+
+version: 2
+
+models:
+  - name: ventas_por_cliente
+    description: "Métricas de compra agregadas por cliente único. Responde: ¿quién compra más y cuál es su ticket promedio?"
+    columns:
+      - name: customer_unique_id
+        description: "ID único del cliente"
+        tests:
+          - not_null
+          - unique
+      - name: ingresos_totales
+        description: "Suma total de ingresos generados por el cliente"
+        tests:
+          - not_null
+      - name: total_ordenes
+        description: "Número de órdenes realizadas por el cliente"
+        tests:
+          - not_null
+
+  - name: ventas_por_producto
+    description: "Ingresos y volumen de ventas por producto. Responde: ¿qué productos generan más dinero?"
+    columns:
+      - name: product_id
+        description: "ID del producto"
+        tests:
+          - not_null
+          - unique
+      - name: ingresos_totales
+        description: "Ingresos totales generados por el producto"
+        tests:
+          - not_null
+      - name: veces_vendido
+        description: "Número de veces que el producto apareció en una orden"
+        tests:
+          - not_null
+
+  - name: ventas_por_categoria
+    description: "Ingresos y volumen de ventas por categoría de producto. Responde: ¿qué categorías rinden más?"
+    columns:
+      - name: categoria
+        description: "Nombre de la categoría"
+        tests:
+          - not_null
+          - unique
+      - name: ingresos_totales
+        description: "Ingresos totales de la categoría"
+        tests:
+          - not_null
+
+  - name: ventas_mensuales
+    description: "Ventas agregadas por mes para análisis de tendencias"
+    columns:
+      - name: mes
+        description: "Mes en formato YYYY-MM"
+        tests:
+          - not_null
+          - unique
+      - name: ingresos_totales
+        description: "Ingresos totales del mes"
+        tests:
+          - not_null
+
+  - name: crecimiento_mensual
+    description: "Variación porcentual de ingresos respecto al mes anterior"
+    columns:
+      - name: mes
+        description: "Mes en formato YYYY-MM"
+        tests:
+          - not_null
+          - unique

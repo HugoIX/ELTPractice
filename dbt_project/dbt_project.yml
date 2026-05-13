@@ -1,0 +1,22 @@
+name: 'shopwave_elt'
+version: '1.0.0'
+config-version: 2
+
+# Perfil de conexión (debe coincidir con el nombre en profiles.yml)
+profile: 'shopwave_elt'
+
+# Rutas del proyecto
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+docs-paths: ["docs"]
+
+# Configuración por capa
+# Cada carpeta dentro de models/ se mapea a un schema distinto en PostgreSQL
+models:
+  shopwave_elt:
+    staging:
+      +schema: public
+    marts:
+      +schema: public

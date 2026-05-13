@@ -1,0 +1,46 @@
+# ==========================================
+# 1. Variables de entorno — NUNCA subir a GitHub
+# ==========================================
+.env
+
+# ==========================================
+# 2. Entornos virtuales de Python
+# ==========================================
+.venv/
+venv/
+env/
+
+# ==========================================
+# 3. Archivos generados por Python / Compilación
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+wheels/
+*.egg-info/
+
+# ==========================================
+# 4. Archivos generados por dbt (Corregido)
+# ==========================================
+# Si tu terminal está dentro de dbt_project, usa estas:
+target/
+logs/
+dbt_modules/
+dbt_packages/
+.user.yml
+
+# Si tu repositorio inicia desde la carpeta raíz (fuera de dbt_project):
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_modules/
+dbt_project/dbt_packages/
+dbt_project/.user.yml
+
+# ==========================================
+# 5. Datos pesados o sensibles
+# ==========================================
+data/
+*.csv
+*.xlsx
